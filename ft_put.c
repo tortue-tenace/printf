@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf.h"
+#include "ft_printf.h"
 
 int	ft_putchar(char c)
 {
@@ -22,10 +22,12 @@ int	ft_putchar(char c)
 	return (i);
 }
 
-int	ft_putstr(char	*str)
+int	ft_putstr(char *str)
 {
 	int	i;
 
+	if (!str)
+		return (write(1, "(null)", 6));
 	i = -1;
 	while (str[++i])
 		write(1, &str[i], 1);
