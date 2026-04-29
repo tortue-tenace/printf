@@ -6,7 +6,7 @@
 /*   By: thattal <thattal@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 11:46:07 by thattal           #+#    #+#             */
-/*   Updated: 2026/04/29 11:17:38 by thattal          ###   ########.fr       */
+/*   Updated: 2026/04/29 12:20:42 by thattal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 int	ft_putchar(char c)
 {
 	int	i;
+
 	i = 0;
 	write(1, &c, 1);
 	i++;
@@ -34,8 +35,7 @@ int	ft_putstr(char	*str)
 int	ft_putnbr(long n, int base, char *symbols)
 {
 	int	i;
-	//char	*symbols;
-	//symbols = "0123456789abcdef";
+
 	if (n < 0)
 	{
 		write(1, "-", 1);
@@ -61,5 +61,3 @@ int	ft_putp(void *x)
 	i += ft_putnbr((long)x, 16, "0123456789abcdef");
 	return (i);
 }
-
-
