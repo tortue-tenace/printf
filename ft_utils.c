@@ -6,7 +6,7 @@
 /*   By: thattal <thattal@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 10:16:18 by thattal           #+#    #+#             */
-/*   Updated: 2026/04/28 14:46:25 by thattal          ###   ########.fr       */
+/*   Updated: 2026/04/28 16:00:25 by thattal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,13 @@ int	print_format(char type, va_list ap)
 		i += ft_putchar(va_arg(ap, int));
 	if (type == 's')
 		i += ft_putstr(va_arg(ap, char *));
-	if (type == 'd')
-		i += ft_putnbr();
-
-	
+	if (type == 'd'|| type == 'i')
+		i += ft_putnbr(va_arg(ap, int), 10);
+	if (type == 'x')
+		i += ft_putnbr(va_arg(ap, int), 16);
+	if (type == 'p')
+		i += ft_putp(va_arg(ap, void *));
+	return (i);
 }
 
 int	ft_printf(const char *c, ...)
@@ -48,6 +51,7 @@ int	ft_printf(const char *c, ...)
 
 int	main(void)
 {
-	ft_printf("%s\n", "saucisson");
+	ft_printf("%p\n", NULL);
+	printf("%p\n", NULL);
 	return (0);
 }

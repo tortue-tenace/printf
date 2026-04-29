@@ -6,7 +6,7 @@
 /*   By: thattal <thattal@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 10:04:57 by thattal           #+#    #+#             */
-/*   Updated: 2026/04/28 14:40:59 by thattal          ###   ########.fr       */
+/*   Updated: 2026/04/28 16:01:17 by thattal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 int	ft_putchar(char c);
 int	ft_putstr(char	*str);
 int	ft_putnbr(long n, int base);
+int	ft_putp(void *x);
 
 
 
