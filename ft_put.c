@@ -6,7 +6,7 @@
 /*   By: thattal <thattal@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 11:46:07 by thattal           #+#    #+#             */
-/*   Updated: 2026/04/28 16:02:12 by thattal          ###   ########.fr       */
+/*   Updated: 2026/04/29 11:17:38 by thattal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,23 +31,22 @@ int	ft_putstr(char	*str)
 	return (i);
 }
 
-int	ft_putnbr(long n, int base)
+int	ft_putnbr(long n, int base, char *symbols)
 {
 	int	i;
-	char	*symbols;
-
-	symbols = "0123456789abcdef";
+	//char	*symbols;
+	//symbols = "0123456789abcdef";
 	if (n < 0)
 	{
 		write(1, "-", 1);
-		return (ft_putnbr(-n, base) + 1);
+		return (ft_putnbr(-n, base, symbols) + 1);
 	}
 	else if (n < base)
 		return (ft_putchar(symbols[n]));
 	else
 	{
-		i = ft_putnbr(n / base, base);
-		return (i + ft_putnbr(n % base, base));
+		i = ft_putnbr(n / base, base, symbols);
+		return (i + ft_putnbr(n % base, base, symbols));
 	}
 }
 
@@ -59,6 +58,8 @@ int	ft_putp(void *x)
 	if (x == NULL)
 		return (ft_putstr("(nil)"));
 	i += write (1, "0x", 2);
-	i += ft_putnbr((long)x, 16);
+	i += ft_putnbr((long)x, 16, "0123456789abcdef");
 	return (i);
 }
+
+

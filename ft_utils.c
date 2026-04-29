@@ -6,7 +6,7 @@
 /*   By: thattal <thattal@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 10:16:18 by thattal           #+#    #+#             */
-/*   Updated: 2026/04/28 16:00:25 by thattal          ###   ########.fr       */
+/*   Updated: 2026/04/29 11:29:59 by thattal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,17 @@ int	print_format(char type, va_list ap)
 	if (type == 's')
 		i += ft_putstr(va_arg(ap, char *));
 	if (type == 'd'|| type == 'i')
-		i += ft_putnbr(va_arg(ap, int), 10);
+		i += ft_putnbr(va_arg(ap, int), 10, "0123456789abcdef");
 	if (type == 'x')
-		i += ft_putnbr(va_arg(ap, int), 16);
+		i += ft_putnbr(va_arg(ap, int), 16, "0123456789abcdef");
 	if (type == 'p')
 		i += ft_putp(va_arg(ap, void *));
+	if (type == 'X')
+		i += ft_putnbr(va_arg(ap, int), 16, "0123456789ABCDEF");
+	if (type == 'u')
+		i += ft_putnbr(va_arg(ap, unsigned int), 10, "0123456789abcdef");
+	if (type == '%')
+		i += ft_putchar('%');
 	return (i);
 }
 
@@ -49,9 +55,9 @@ int	ft_printf(const char *c, ...)
 	return (i);
 }
 
-int	main(void)
+/*int	main(void)
 {
-	ft_printf("%p\n", NULL);
-	printf("%p\n", NULL);
+	ft_printf("%%\n");
+	printf("%%\n");
 	return (0);
-}
+}*/
