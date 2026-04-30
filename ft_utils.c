@@ -41,6 +41,8 @@ int	ft_printf(const char *c, ...)
 	va_list	ap;
 	int		i;
 
+	if (!c)
+		return (-1);
 	va_start(ap, c);
 	i = 0;
 	while (*c)
